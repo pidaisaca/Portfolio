@@ -1,0 +1,191 @@
+---
+const experiences = [
+  {
+    title: "Desarrollador web",
+    company: "XESTAC SOLUTIONS SL – Las Palmas",
+    date: "12/05/2025 – 13/06/2025 | 12/01/2026 – 17/04/2026",
+    description:
+      "Prácticas formativas participando activamente en el desarrollo de software, mantenimiento y mejora de aplicaciones web, además de realizar registros, auditorías .",
+  },
+  {
+    title: "Técnico de telecomunicación",
+    company: "AEROLASER SYSTEM, S.L. – Las Palmas",
+    date: "01/06/2023 – 11/08/2023",
+    description:
+      "Mantenimiento de equipos, creación de materiales (cables, conectores, etc.), operador de cámara en vuelo y tareas generales de oficina.",
+  },
+];
+
+const education = [
+  {
+    title: "Ciclo Superior de Desarrollo Web",
+    company: "CIFP Villa de Agüimes",
+    date: "11/09/2024 – Actual",
+    description:
+      "Tecnologías de la información y la comunicación (TIC): Desarrollo y análisis de software y aplicaciones.",
+  },
+  {
+    title: "Administración de Sistemas Cloud Microsoft",
+    company: "Escuela General de Azafatas/os de Las Palmas",
+    date: "03/06/2024 – 20/08/2024",
+    description: "Especialización en entornos Cloud de Microsoft.",
+  },
+  {
+    title: "Especialista en Big Data",
+    company: "Escuela General de Azafatas/os de Las Palmas",
+    date: "27/03/2024 – 29/05/2024",
+    description:
+      "Formación especializada en gestión y análisis de grandes volúmenes de datos.",
+  },
+  {
+    title: "Ciclo Superior de Sistemas de Telecomunicaciones e Informáticos",
+    company: "IES Profesor Antonio Cabrera Perez",
+    date: "2022 - 2024",
+    description: "Formación superior en sistemas de telecomunicaciones.",
+  },
+];
+---
+
+<section id="experiencia" class="container">
+  <div class="grid-layout">
+    <div>
+      <h2 class="section-title text-left">
+        Mi <span class="text-gradient">Experiencia</span>
+      </h2>
+      <div class="timeline">
+        {
+          experiences.map((exp) => (
+            <div class="timeline-item glass-card">
+              <div class="timeline-dot" />
+              <div class="timeline-content">
+                <span class="timeline-date text-gradient">{exp.date}</span>
+                <h3 class="timeline-title">{exp.title}</h3>
+                <h4 class="timeline-company">{exp.company}</h4>
+                <p class="timeline-description">{exp.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div>
+      <h2 class="section-title text-left">
+        Mi <span class="text-gradient">Formación</span>
+      </h2>
+      <div class="timeline">
+        {
+          education.map((edu) => (
+            <div class="timeline-item glass-card">
+              <div class="timeline-dot" />
+              <div class="timeline-content">
+                <span class="timeline-date text-gradient">{edu.date}</span>
+                <h3 class="timeline-title">{edu.title}</h3>
+                <h4 class="timeline-company">{edu.company}</h4>
+                <p class="timeline-description">{edu.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .text-left {
+    text-align: left;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 2rem;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: var(--border-glass);
+    z-index: 0;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 4rem;
+    padding: 2rem;
+    z-index: 1;
+    margin-left: 2rem;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -11px;
+    top: 2.5rem;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    border: 4px solid var(--accent-primary);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+  }
+
+  .timeline-date {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+  }
+
+  .timeline-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .timeline-company {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+
+  .timeline-description {
+    color: var(--text-secondary);
+    line-height: 1.5;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 900px) {
+    .grid-layout {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .timeline::before {
+      display: none;
+    }
+    .timeline-item {
+      margin-left: 0;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+    .timeline-dot {
+      display: none;
+    }
+  }
+</style>

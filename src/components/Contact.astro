@@ -1,0 +1,82 @@
+---
+---
+
+<section id="contacto" class="container">
+  <div class="contact-card glass-card">
+    <div class="contact-info">
+      <h2 class="contact-title">¿Trabajamos <span class="text-gradient">juntos?</span></h2>
+      <p class="contact-text">
+        Actualmente estoy abierto a nuevas oportunidades de desarrollo web y telecomunicaciones. 
+        Resido en Santa Lucía de Tirajana, Gran Canaria, pero estoy abierto a opciones en remoto.
+      </p>
+      
+      <div class="social-links">
+        <a href="mailto:danielramosmontoya29@gmail.com" class="social-link">Correo</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+        <a href="https://github.com/pidaisaca" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; {new Date().getFullYear()} Daniel Ramos Montoya</p>
+  </div>
+</footer>
+
+<style>
+  .contact-card {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .contact-title {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-heading);
+  }
+
+  .contact-text {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 3rem auto;
+    line-height: 1.6;
+  }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .social-link {
+    padding: 0.8rem 2rem;
+    border-radius: 9999px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-glass);
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .social-link:hover {
+    background: var(--accent-primary);
+    color: white;
+    border-color: transparent;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+  }
+
+  .footer {
+    margin-top: 2rem;
+    padding: 1rem 0;
+    text-align: center;
+    border-top: 1px solid var(--border-glass);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+</style>

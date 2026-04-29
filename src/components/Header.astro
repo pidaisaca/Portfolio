@@ -1,0 +1,112 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const links = [
+  { name: 'Inicio', href: '#inicio' },
+  { name: 'Sobre mí', href: '#sobre-mi' },
+  { name: 'Experiencia', href: '#experiencia' },
+  { name: 'Qué Aporto', href: '#aporto' },
+  { name: 'Stack Tecnológico', href: '#tecnologias' },
+  { name: 'Proyectos', href: '#proyectos' },
+  { name: 'Contacto', href: '#contacto' },
+];
+---
+
+<header class="header">
+  <nav class="nav-container container">
+    <a href="#inicio" class="logo"><span class="text-gradient">Daniel Ramos Montoya</span></a>
+    
+    <ul class="nav-links">
+      {links.map((link) => (
+        <li>
+          <a href={link.href}>{link.name}</a>
+        </li>
+      ))}
+    </ul>
+    
+    <div class="nav-actions">
+      <ThemeToggle />
+      <a href="#contacto" class="btn-primary">Hablemos</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .nav-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-glass);
+    padding: 1rem 0;
+  }
+
+  .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .nav-links a:hover {
+    color: var(--text-primary);
+  }
+
+  .btn-primary {
+    background: var(--accent-gradient);
+    color: white;
+    padding: 0.6rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+    color: white;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links, .btn-primary {
+      display: none;
+    }
+    .nav-actions {
+      gap: 0;
+    }
+  }
+</style>

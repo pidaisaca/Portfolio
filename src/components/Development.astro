@@ -1,0 +1,72 @@
+---
+const aportaciones = [
+  {
+    title: "Adaptabilidad y Aprendizaje",
+    description: "Capacidad comprobada para aprender rápidamente nuevas tecnologías y adaptarme a las diferentes necesidades del proyecto.",
+    icon: "🧠"
+  },
+  {
+    title: "Trabajo en Equipo",
+    description: "Experiencia colaborando en entornos dinámicos, manteniendo siempre una comunicación clara y constructiva.",
+    icon: "🤝"
+  },
+  {
+    title: "Compromiso y Confidencialidad",
+    description: "Alta ética de trabajo, puntualidad estricta y trato confidencial de la información sensible de la empresa.",
+    icon: "🛡️"
+  }
+];
+---
+
+<section id="aporto" class="container">
+  <h2 class="section-title">Qué <span class="text-gradient">Aporto</span> a la Empresa</h2>
+  
+  <div class="services-grid">
+    {aportaciones.map((item) => (
+      <div class="service-card glass-card">
+        <div class="service-icon">{item.icon}</div>
+        <h3 class="service-title">{item.title}</h3>
+        <p class="service-description">{item.description}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2.5rem;
+  }
+
+  .service-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    background: var(--bg-surface);
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    border: 1px solid var(--border-glass);
+  }
+
+  .service-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+  }
+
+  .service-description {
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Portafolio profesional de desarrollo web y tecnología." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script is:inline>
+      const theme = (() => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+          return 'light';
+        }
+        return 'dark';
+      })();
+    
+      if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    </script>
+    
+    <title>{title}</title>
+  </head>
+  <body>
+    <!-- Background elements for visual flair -->
+    <div class="background-glow blur-purple"></div>
+    <div class="background-glow blur-blue"></div>
+    
+    <div class="app-container">
+      <slot />
+    </div>
+
+    <style>
+      .app-container {
+        position: relative;
+        z-index: 1;
+      }
+      
+      .background-glow {
+        position: fixed;
+        width: 60vw;
+        height: 60vw;
+        border-radius: 50%;
+        filter: blur(150px);
+        opacity: 0.15;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .blur-purple {
+        top: -10vw;
+        left: -10vw;
+        background: var(--accent-primary);
+      }
+
+      .blur-blue {
+        bottom: -10vw;
+        right: -10vw;
+        background: var(--accent-secondary);
+      }
+    </style>
+  </body>
+</html>
