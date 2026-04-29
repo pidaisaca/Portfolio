@@ -1,22 +1,50 @@
-# Portafolio Personal 🚀
+# Portafolio Personal
 
-Este es el repositorio de mi portafolio web profesional, diseñado como una carta de presentación interactiva para el ámbito tecnológico. Está construido con un enfoque en rendimiento, SEO y un diseño moderno (UI/UX).
+Este es el repositorio de mi portafolio web profesional, diseñado como una carta de presentación interactiva para el ámbito tecnológico.
 
-## 🌟 Características Principales
+## Características Principales
 
-- **Diseño Premium:** Interfaz oscura ("Dark Mode") elegante con efectos de "Glassmorphism" (cristal esmerilado).
-- **Altamente Optimizado:** Construido con Astro, que por defecto envía cero JavaScript al cliente, logrando tiempos de carga instantáneos.
-- **Totalmente Responsivo:** Se adapta perfectamente a dispositivos móviles, tablets y pantallas de escritorio.
-- **Tipografía Moderna:** Integración con Google Fonts (`Outfit` e `Inter`).
+- **Diseño Premium:** Interfaz oscura ("Dark Mode") elegante.
 - **Secciones Completas:** Inicio, Sobre Mí, Experiencia, Desarrollo, Tecnologías, Proyectos y Contacto.
 
-## 🛠️ Tecnologías Utilizadas
+## Capturas de Pantalla
 
-- **[Astro](https://astro.build/)** - Framework web moderno.
-- **HTML5 & CSS3** - Estructura semántica y estilos nativos sin dependencias externas pesadas.
-- **JavaScript (ES6+)** - Para micro-interacciones (si son necesarias).
+### Imagen de la pantalla de inicio 
+![Captura de Pantalla 1](src\assets\Portfolio1.png)
 
-## 🚀 Ejecución Local
+### Imagen de la pantalla de tecnologías
+![Captura de Pantalla 2](src\assets\Portfolio2.png)
+
+## Estructura del proyecto
+
+```
+├── src/
+│   ├── layouts/               #Layouts base de las páginas donde se define la estructura
+│   ├── pages/               #Páginas del sitio (index.astro, about.astro, etc.)
+│   ├── components/          #Componentes
+│      - About.astro             #Componente de la sección "Sobre Mí"
+│      - Contact.astro             #Componente de la sección "Contacto"
+│      - Development.astro         #Componente de la sección "Desarrollo"
+│      - Experience.astro          #Componente de la sección "Experiencia"
+│      - Header.astro              #Componente de la cabecera
+│      - Hero.astro                #Componente de la sección "Inicio"
+│      - Proyect.astro        #Componente de la sección "Proyectos"
+│      - Technologies.astro   #Componente de la sección "Tecnologías"
+│      - ThemeToggle.astro    #Componente del interruptor de tema
+│   ├── styles/             #Estilos globales
+│      - global.css           #Estilos globales
+│   └── assets/             #Recursos estáticos (imagenes)
+├── public/              # Archivos públicos (favicon, robots.txt, etc.)
+└──astro.config.mjs    # Configuración del proyecto Astro
+```
+
+## Tecnologías Utilizadas
+
+- **[Astro](https://astro.build/)**
+- **HTML5 & CSS3** 
+- **JavaScript (ES6+)**
+
+## Ejecución Local
 
 Sigue estos pasos para correr el proyecto en tu máquina local:
 
@@ -38,27 +66,13 @@ Sigue estos pasos para correr el proyecto en tu máquina local:
 
 4. Abre tu navegador en `http://localhost:4321`.
 
-## 🌐 Despliegue (Deploy)
-
-Este proyecto está listo para ser desplegado fácilmente en plataformas como **Vercel**, **Netlify** o **GitHub Pages**.
-
-### Despliegue en Vercel (Recomendado)
-Vercel es la opción más rápida para proyectos Astro:
-1. Sube tu código a un repositorio en GitHub.
-2. Inicia sesión en [Vercel](https://vercel.com/) y haz clic en "Add New Project".
-3. Importa tu repositorio de GitHub.
-4. Vercel detectará automáticamente que es un proyecto de Astro y configurará los comandos de build (`npm run build`).
-5. Haz clic en "Deploy" y ¡listo!
-
-## 🧞 Comandos de Astro
+## Comandos de Astro
 
 | Comando                   | Acción                                           |
 | :------------------------ | :----------------------------------------------- |
 | `npm install`             | Instala las dependencias                         |
 | `npm run dev`             | Inicia el servidor de desarrollo local a `localhost:4321` |
 | `npm run build`           | Construye tu sitio para producción dentro de `./dist/` |
-| `npm run preview`         | Sirve tu sitio construido localmente para probarlo antes de desplegar |
 | `npm run astro ...`       | Corre comandos CLI de Astro como `astro add`, `astro check` |
 
 ---
-*Creado con ❤️ y Astro.*
