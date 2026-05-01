@@ -2,11 +2,6 @@
 
 Este es el repositorio de mi portafolio web profesional, diseñado como una carta de presentación interactiva para el ámbito tecnológico.
 
-## Características Principales
-
-- **Diseño Premium:** Interfaz oscura ("Dark Mode") elegante.
-- **Secciones Completas:** Inicio, Sobre Mí, Experiencia, Desarrollo, Tecnologías, Proyectos y Contacto.
-
 ## Capturas de Pantalla
 
 ### Imagen de la pantalla de inicio 
@@ -46,11 +41,9 @@ Este es el repositorio de mi portafolio web profesional, diseñado como una cart
 
 ## Ejecución Local
 
-Sigue estos pasos para correr el proyecto en tu máquina local:
-
 1. Clona el repositorio:
    ```bash
-   git clone <URL_DE_TU_REPOSITORIO>
+   git clone <https://github.com/C0vid666/Portfolio.git>
    cd Portfolio
    ```
 
@@ -76,3 +69,9 @@ Sigue estos pasos para correr el proyecto en tu máquina local:
 | `npm run astro ...`       | Corre comandos CLI de Astro como `astro add`, `astro check` |
 
 ---
+
+## Despliegue en Vercel
+
+Se ha usado vercel para el despliegue y la conexión con github. Cuando hacemos push a la rama main, se ejecuta un pipeline automaticamente que construye y despliega el sitio en production.
+
+Enlace: https://daniel-portfolio-daw.vercel.app/
