@@ -1,15 +1,15 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import { translations, type Lang } from '../i18n/translations';
 
-const links = [
-  { name: 'Inicio', href: '#inicio' },
-  { name: 'Sobre mí', href: '#sobre-mi' },
-  { name: 'Experiencia', href: '#experiencia' },
-  { name: 'Qué Aporto', href: '#aporto' },
-  { name: 'Stack Tecnológico', href: '#tecnologias' },
-  { name: 'Proyectos', href: '#proyectos' },
-  { name: 'Contacto', href: '#contacto' },
-];
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const t = translations[lang].nav;
+const switchHref = lang === 'es' ? '/en/' : '/';
+const switchLabel = lang === 'es' ? 'EN' : 'ES';
 ---
 
 <header class="header">
@@ -17,7 +17,7 @@ const links = [
     <a href="#inicio" class="logo"><span class="text-gradient">Daniel Ramos Montoya</span></a>
     
     <ul class="nav-links">
-      {links.map((link) => (
+      {t.links.map((link) => (
         <li>
           <a href={link.href}>{link.name}</a>
         </li>
@@ -25,10 +25,44 @@ const links = [
     </ul>
     
     <div class="nav-actions">
-      <ThemeToggle />
-      <a href="#contacto" class="btn-primary">Hablemos</a>
+      <a href={switchHref} class="lang-switch" aria-label={t.langSwitchAria} title={t.langSwitchAria}>
+        {switchLabel}
+      </a>
+      <ThemeToggle ariaLabel={t.themeAria} />
+      <a href="#contacto" class="btn-primary">{t.cta}</a>
+      <button
+        id="mobile-menu-toggle"
+        class="mobile-menu-btn"
+        type="button"
+        aria-label={t.menuAria}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
     </div>
   </nav>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <ul class="mobile-nav-links container">
+      {t.links.map((link) => (
+        <li>
+          <a href={link.href}>{link.name}</a>
+        </li>
+      ))}
+      <li>
+        <a href="#contacto" class="btn-primary mobile-cta">{t.cta}</a>
+      </li>
+    </ul>
+  </div>
 </header>
 
 <style>
@@ -101,12 +135,110 @@ const links = [
     color: white;
   }
 
+  .lang-switch {
+    padding: 0.35rem 0.7rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border-glass);
+    background: var(--bg-surface-glass);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .lang-switch:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    padding: 0.45rem;
+    border-radius: 10px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-menu-btn .close-icon {
+    display: none;
+  }
+
+  .mobile-menu-btn[aria-expanded="true"] .menu-icon {
+    display: none;
+  }
+
+  .mobile-menu-btn[aria-expanded="true"] .close-icon {
+    display: block;
+  }
+
+  .mobile-menu {
+    border-top: 1px solid var(--border-glass);
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    padding: 1rem 0 1.5rem;
+  }
+
+  .mobile-nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .mobile-nav-links a {
+    display: block;
+    padding: 0.5rem 0;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .mobile-nav-links a:hover {
+    color: var(--text-primary);
+  }
+
+  .mobile-cta {
+    display: inline-block;
+    margin-top: 0.5rem;
+    text-align: center;
+    color: white !important;
+  }
+
   @media (max-width: 768px) {
-    .nav-links, .btn-primary {
+    .nav-links, .nav-actions > .btn-primary {
       display: none;
     }
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
     .nav-actions {
-      gap: 0;
+      gap: 0.5rem;
     }
   }
 </style>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  if (menuBtn && mobileMenu) {
+    const closeMenu = () => {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenu.hidden = true;
+    };
+
+    menuBtn.addEventListener('click', () => {
+      const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.hidden = isExpanded;
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+  }
+</script>

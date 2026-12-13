@@ -1,56 +1,21 @@
 ---
-const experiences = [
-  {
-    title: "Desarrollador web",
-    company: "XESTAC SOLUTIONS SL – Las Palmas",
-    date: "12/05/2025 – 13/06/2025 | 12/01/2026 – 17/04/2026",
-    description:
-      "Prácticas formativas participando activamente en el desarrollo de software, mantenimiento y mejora de aplicaciones web, además de realizar registros, auditorías .",
-  },
-  {
-    title: "Técnico de telecomunicación",
-    company: "AEROLASER SYSTEM, S.L. – Las Palmas",
-    date: "01/06/2023 – 11/08/2023",
-    description:
-      "Mantenimiento de equipos, creación de materiales (cables, conectores, etc.), operador de cámara en vuelo y tareas generales de oficina.",
-  },
-];
+import { translations, type Lang } from '../i18n/translations';
 
-const education = [
-  {
-    title: "Ciclo Superior de Desarrollo Web",
-    company: "CIFP Villa de Agüimes",
-    date: "11/09/2024 – Actual",
-    description:
-      "Tecnologías de la información y la comunicación (TIC): Desarrollo y análisis de software y aplicaciones.",
-  },
-  {
-    title: "Administración de Sistemas Cloud Microsoft",
-    company: "Escuela General de Azafatas/os de Las Palmas",
-    date: "03/06/2024 – 20/08/2024",
-    description: "Especialización en entornos Cloud de Microsoft.",
-  },
-  {
-    title: "Especialista en Big Data",
-    company: "Escuela General de Azafatas/os de Las Palmas",
-    date: "27/03/2024 – 29/05/2024",
-    description:
-      "Formación especializada en gestión y análisis de grandes volúmenes de datos.",
-  },
-  {
-    title: "Ciclo Superior de Sistemas de Telecomunicaciones e Informáticos",
-    company: "IES Profesor Antonio Cabrera Perez",
-    date: "2022 - 2024",
-    description: "Formación superior en sistemas de telecomunicaciones.",
-  },
-];
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const t = translations[lang].experience;
+const experiences = t.experiences;
+const education = t.education;
 ---
 
 <section id="experiencia" class="container">
   <div class="grid-layout">
     <div>
       <h2 class="section-title text-left">
-        Mi <span class="text-gradient">Experiencia</span>
+        {t.expTitleStart} <span class="text-gradient">{t.expTitleAccent}</span>
       </h2>
       <div class="timeline">
         {
@@ -71,7 +36,7 @@ const education = [
 
     <div>
       <h2 class="section-title text-left">
-        Mi <span class="text-gradient">Formación</span>
+        {t.eduTitleStart} <span class="text-gradient">{t.eduTitleAccent}</span>
       </h2>
       <div class="timeline">
         {

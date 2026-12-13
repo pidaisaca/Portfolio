@@ -1,25 +1,72 @@
 ---
+import { Image } from "astro:assets";
+import foto from "../assets/foto.png";
+import { translations, type Lang } from "../i18n/translations";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "es" } = Astro.props;
+const t = translations[lang].hero;
 ---
 
 <section id="inicio" class="hero container">
-  <div class="hero-content">
-    <div class="badge glass-card">
-      <span class="pulse"></span> Buscando nuevas oportunidades
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="badge glass-card">
+        <span class="pulse"></span> {t.badge}
+      </div>
+      <h1 class="hero-title">
+        {t.greeting} <br />
+        <span class="text-gradient">Daniel Ramos Montoya</span>
+      </h1>
+      <p class="hero-subtitle">
+        {t.subtitlePrefix} <strong>{t.subtitleDeg1}</strong> {t.subtitleAnd}{" "}
+        <strong>{t.subtitleDeg2}</strong>
+        {t.subtitleSuffix}
+      </p>
+      <div class="hero-actions">
+        <a href="#experiencia" class="btn-primary">
+          {t.ctaTrajectory}
+        </a>
+        <a
+          href="https://drive.google.com/uc?export=download&id=1zqyiqBH1Id5gNT_heFywUrG-QmdiMx2H"
+          target="_blank"
+          class="btn-secondary glass-card"
+          style="display: inline-flex; align-items: center; gap: 0.5rem;"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          {t.ctaCv}
+        </a>
+      </div>
     </div>
-    <h1 class="hero-title">
-      Hola, soy <br />
-      <span class="text-gradient">Daniel Ramos Montoya</span>
-    </h1>
-    <p class="hero-subtitle">
-      Estudiante de <strong>Desarrollo Web</strong> y <strong>Sistemas de Telecomunicaciones e Informáticos</strong>. 
-      Especialista en Big Data y Cloud Microsoft, con nivel C1 de Inglés. Me adapto rápidamente a nuevas tecnologías y formas de trabajar.
-    </p>
-    <div class="hero-actions">
-      <a href="#experiencia" class="btn-primary">Ver mi trayectoria</a>
-      <a href="https://drive.google.com/uc?export=download&id=1zqyiqBH1Id5gNT_heFywUrG-QmdiMx2H" target="_blank" class="btn-secondary glass-card" style="display: inline-flex; align-items: center; gap: 0.5rem;">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        Descargar CV
-      </a>
+
+    <div class="hero-photo-wrapper">
+      <div class="hero-photo-frame">
+        <Image
+          src={foto}
+          alt={t.photoAlt}
+          width={340}
+          height={340}
+          class="hero-photo"
+          loading="eager"
+        />
+      </div>
     </div>
   </div>
 </section>
@@ -29,11 +76,71 @@
     min-height: 100vh;
     display: flex;
     align-items: center;
-    padding-top: 5rem;
+    padding-top: 6rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    align-items: center;
+    gap: 3rem;
+    width: 100%;
   }
 
   .hero-content {
-    max-width: 800px;
+    max-width: 760px;
+  }
+
+  .hero-photo-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-photo-frame {
+    position: relative;
+    width: clamp(220px, 26vw, 320px);
+    height: clamp(220px, 26vw, 320px);
+    border-radius: 50%;
+    padding: 4px;
+    background: var(--accent-gradient);
+    box-shadow: 0 20px 50px rgba(239, 68, 68, 0.22);
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    display: block;
+    background: var(--bg-surface);
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      padding-top: 7rem;
+      padding-bottom: 2rem;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 2.5rem;
+    }
+
+    .hero-photo-wrapper {
+      order: -1;
+    }
+
+    .hero-subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-actions {
+      justify-content: center;
+    }
   }
 
   .badge {
@@ -57,9 +164,18 @@
   }
 
   @keyframes pulse-animation {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    0% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    70% {
+      transform: scale(1);
+      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    }
+    100% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
   }
 
   .hero-title {
@@ -92,7 +208,9 @@
     padding: 1rem 2rem;
     border-radius: 12px;
     font-weight: 600;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
   .btn-primary:hover {
@@ -109,6 +227,7 @@
   }
 
   .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--bg-surface-glass);
+    border-color: var(--accent-primary);
   }
 </style>

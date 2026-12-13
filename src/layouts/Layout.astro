@@ -1,20 +1,31 @@
 ---
 import '../styles/global.css';
+import type { Lang } from '../i18n/translations';
+import { translations } from '../i18n/translations';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
+  lang?: Lang;
 }
 
-const { title, description = "Portafolio profesional de desarrollo web y tecnología." } = Astro.props;
+const { lang = 'es', title = translations[lang].meta.title, description = translations[lang].meta.description } = Astro.props;
+const ogLocale = translations[lang].meta.locale;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     

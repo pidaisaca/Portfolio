@@ -1,32 +1,34 @@
 ---
+import { translations, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const t = translations[lang].about;
 ---
 
 <section id="sobre-mi" class="container">
-  <h2 class="section-title">Sobre <span class="text-gradient">mí</span></h2>
+  <h2 class="section-title">{t.titleStart} <span class="text-gradient">{t.titleAccent}</span></h2>
   
   <div class="about-grid">
     <div class="about-content glass-card">
-      <p>
-        ¡Hola! Soy Daniel, un profesional residente en Santa Lucía de Tirajana, Gran Canaria. 
-        Me considero una persona responsable, comprometida y con una gran capacidad de aprendizaje rápido y autoaprendizaje.
-      </p>
-      <p>
-        Tengo facilidad de adaptación a nuevas tecnologías y disfruto trabajando en equipo. 
-        Mi objetivo es seguir creciendo profesionalmente, aplicando mi capacidad para priorizar tareas y adaptarme ante diversas circunstancias en el trabajo.
-      </p>
+      <p>{t.p1}</p>
+      <p>{t.p2}</p>
       <div class="languages">
-        <strong>Idiomas:</strong> Español (Nativo) | Inglés (Nivel C1 - Competente)
+        <strong>{t.languagesLabel}</strong> {t.languagesValue}
       </div>
     </div>
     
     <div class="about-stats">
       <div class="stat-card glass-card">
-        <span class="stat-number text-gradient">C1</span>
-        <span class="stat-label">Nivel de Inglés</span>
+        <span class="stat-number text-gradient">{t.stat1Number}</span>
+        <span class="stat-label">{t.stat1Label}</span>
       </div>
       <div class="stat-card glass-card">
-        <span class="stat-number text-gradient">100%</span>
-        <span class="stat-label">Compromiso y Puntualidad</span>
+        <span class="stat-number text-gradient">{t.stat2Number}</span>
+        <span class="stat-label">{t.stat2Label}</span>
       </div>
     </div>
   </div>
